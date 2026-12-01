@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMA — Ulaanbaatar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@300..800&family=Noto+Sans:wght@300..800&family=Noto+Serif:wght@400..800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#231812',
+            mocha: '#795548',
+            latte: '#D7B899',
+            cream: '#F5F0E8',
+            matcha: '#66745B',
+            roast: '#170F0B',
+            sand: '#EAE2D3',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --espresso: #231812;
+      --mocha: #795548;
+      --latte: #D7B899;
+      --cream: #F5F0E8;
+      --matcha: #66745B;
+      --px: 0px;
+      --py: 0px;
+      --scroll-wght: 500;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--cream);
+      color: var(--espresso);
+      font-family: 'Manrope', 'Noto Sans', sans-serif;
+      font-variation-settings: "wght" var(--scroll-wght);
+      transition: font-variation-settings 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Variable typography & kinetic transitions */
+    .var-display-en {
+      font-family: 'Bodoni Moda', 'Noto Serif', Georgia, serif;
+      font-variation-settings: "opsz" 72, "wght" 650;
+      transition: font-variation-settings 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms ease;
+    }
+
+    .var-display-en:hover {
+      font-variation-settings: "opsz" 96, "wght" 850;
+    }
+
+    .var-display-mn {
+      font-family: 'Noto Serif', 'Bodoni Moda', Georgia, serif;
+      font-variation-settings: "wght" 650;
+      transition: font-variation-settings 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .var-chip {
+      font-family: 'Manrope', 'Noto Sans', sans-serif;
+      font-variation-settings: "wght" 520;
+      transition: font-variation-settings 180ms ease, transform 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+
+    .var-chip:hover {
+      font-variation-settings: "wght" 720;
+    }
+
+    .var-chip[data-active="true"] {
+      font-variation-settings: "wght" 760;
+    }
+
+    @keyframes breatheWeight {
+      0%, 100% {
+        font-variation-settings: "opsz" 64, "wght" 520;
+        letter-spacing: -0.02em;
+      }
+      50% {
+        font-variation-settings: "opsz" 96, "wght" 820;
+        letter-spacing: 0.01em;
+      }
+    }
+
+    .hero-breathe {
+      animation: breatheWeight 4.2s ease-in-out infinite;
+    }
+
+    @keyframes orbitDrift {
+      0% {
+        transform: translate3d(calc(var(--px) * var(--depth, 1)), calc(var(--py) * var(--depth, 1)), 0) rotate(var(--base-rot, 0deg));
+      }
+      50% {
+        transform: translate3d(calc(var(--px) * var(--depth, 1) + var(--drift-x, 12px)), calc(var(--py) * var(--depth, 1) + var(--drift-y, -16px)), 0) rotate(calc(var(--base-rot, 0deg) + 28deg));
+      }
+      100% {
+        transform: translate3d(calc(var(--px) * var(--depth, 1)), calc(var(--py) * var(--depth, 1)), 0) rotate(var(--base-rot, 0deg));
+      }
+    }
+
+    .opening-bean {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #9b7363 0%, #795548 45%, #170F0B 95%);
+      box-shadow: inset 0 1px 2px rgba(245, 240, 232, 0.35), 0 14px 28px rgba(0, 0, 0, 0.48);
+      animation: orbitDrift var(--dur, 7s) ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .opening-bean::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 14%;
+      right: 14%;
+      height: 1.5px;
+      background: rgba(23, 15, 11, 0.85);
+      transform: translateY(-50%) rotate(-7deg);
+    }
+
+    @keyframes lightGlow {
+      0%, 100% { opacity: 0.25; transform: scale(0.95); }
+      50% { opacity: 0.65; transform: scale(1.08); }
+    }
+
+    .light-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(42px);
+      pointer-events: none;
+      animation: lightGlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes cardRise {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-enter {
+      animation: cardRise 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    @keyframes pricePop {
+      0% { transform: scale(0.94); font-variation-settings: "wght" 500; }
+      55% { transform: scale(1.06); font-variation-settings: "wght" 850; }
+      100% { transform: scale(1); font-variation-settings: "wght" 750; }
+    }
+
+    .price-pop {
+      animation: pricePop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes steamRise {
+      0% { transform: translateY(6px) scaleX(0.95); opacity: 0; }
+      45% { opacity: 0.75; }
+      100% { transform: translateY(-14px) scaleX(1.08); opacity: 0; }
+    }
+
+    .steam-line {
+      animation: steamRise 2.2s ease-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-breathe,
+      .opening-bean,
+      .light-orb,
+      .card-enter,
+      .price-pop,
+      .steam-line {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso antialiased selection:bg-latte selection:text-espresso">
+
+  <!-- ===================================================================== -->
+  <!-- 1. IMMERSIVE OPENING PAGE (FULL-VIEWPORT OVERLAY)                     -->
+  <!-- ===================================================================== -->
+  <section
+    id="opening-page"
+    class="fixed inset-0 z-50 flex flex-col justify-between bg-espresso text-cream p-6 sm:p-10 select-none overflow-hidden transition-opacity duration-500"
+    aria-label="FORMA Opening"
+  >
+    <!-- Warm Ambient Light & Parallax Coffee Bean Field -->
+    <div id="opening-stage" class="absolute inset-0 overflow-hidden cursor-grab active:cursor-grabbing">
+      <div
+        class="light-orb w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-mocha/35 top-[-5%] left-[-6%]"
+        style="transform: translate3d(calc(var(--px) * 0.4), calc(var(--py) * 0.4), 0)"
+      ></div>
+      <div
+        class="light-orb w-72 h-72 sm:w-96 sm:h-96 bg-latte/20 bottom-[-8%] right-[-4%]"
+        style="animation-delay: 1.8s; transform: translate3d(calc(var(--px) * -0.5), calc(var(--py) * -0.5), 0)"
+      ></div>
+      <div
+        class="light-orb w-60 h-60 bg-matcha/20 top-[22%] right-[18%]"
+        style="animation-delay: 2.9s"
+      ></div>
+      <div id="opening-beans-layer" class="absolute inset-0 pointer-events-none"></div>
+    </div>
+
+    <!-- Top Minimal Bar: Brand Mark + MN/EN + Skip -->
+    <div class="relative z-10 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-latte"></span>
+        <span class="var-display-en text-lg sm:text-xl font-bold tracking-wider">FORMA</span>
+        <span class="text-[11px] uppercase tracking-[0.26em] text-latte/80 tabular-nums">UB</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex rounded-full bg-roast/80 border border-latte/25 p-0.5">
+          <button
+            type="button"
+            onclick="setLocale('mn')"
+            data-lang-pill="mn"
+            class="var-chip px-3 py-1 rounded-full text-xs cursor-pointer"
+          >MN</button>
+          <button
+            type="button"
+            onclick="setLocale('en')"
+            data-lang-pill="en"
+            class="var-chip px-3 py-1 rounded-full text-xs cursor-pointer"
+          >EN</button>
+        </div>
+
+        <button
+          id="opening-skip-btn"
+          type="button"
+          onclick="enterMenu()"
+          class="var-chip px-4 py-1.5 rounded-full border border-cream/25 text-xs text-cream/85 hover:bg-cream hover:text-espresso cursor-pointer"
+        >Skip</button>
+      </div>
+    </div>
+
+    <!-- Center Kinetic Monolith -->
+    <div class="relative z-10 max-w-4xl mx-auto text-center pointer-events-none space-y-6">
+      <h1
+        id="open-hero-word"
+        class="hero-breathe var-display-en text-6xl sm:text-8xl md:text-9xl font-bold tracking-tight text-cream leading-none"
+      >FORMA</h1>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2 pointer-events-auto">
+        <button
+          id="opening-enter-btn"
+          type="button"
+          onclick="enterMenu()"
+          class="var-chip px-8 py-3.5 rounded-full bg-latte text-espresso text-sm sm:text-base font-bold shadow-xl hover:bg-cream hover:scale-[1.03] cursor-pointer"
+        >Enter</button>
+        <button
+          type="button"
+          onclick="pulseOpeningBeans()"
+          aria-label="Burst beans"
+          class="var-chip w-12 h-12 rounded-full border border-latte/40 bg-roast/60 text-latte flex items-center justify-center hover:bg-latte/15 cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3v4M12 17v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M3 12h4M17 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Minimal Telemetry Strip -->
+    <div id="opening-footer" class="relative z-10 min-h-[1.25rem]"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MENU, CART & ORDER VIEWS                                           -->
+  <!-- ===================================================================== -->
+  <div id="menu-view" class="min-h-screen flex flex-col">
+    <!-- Minimal Sticky Header -->
+    <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-latte/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="switchPage('menu')"
+            class="var-display-en text-2xl font-bold tracking-tight text-espresso cursor-pointer"
+          >FORMA</button>
+          <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-matcha"></span>
+          <span class="hidden sm:inline text-[11px] uppercase tracking-[0.24em] text-mocha font-semibold">Ulaanbaatar</span>
+        </div>
+
+        <!-- View Switcher Pills: Menu / Cart / Orders -->
+        <nav aria-label="Views" class="inline-flex items-center gap-1 rounded-full bg-sand border border-latte p-0.5 tabular-nums">
+          <button
+            id="nav-tab-menu"
+            type="button"
+            onclick="switchPage('menu')"
+            class="var-chip px-3 py-1 rounded-full text-xs cursor-pointer"
+          ></button>
+          <button
+            id="nav-tab-cart"
+            type="button"
+            onclick="switchPage('cart')"
+            class="var-chip px-3 py-1 rounded-full text-xs cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span id="nav-cart-label"></span>
+            <span id="nav-cart-count" class="px-1.5 py-0.2 rounded-full bg-latte/70 text-espresso text-[10px] font-bold">0</span>
+          </button>
+          <button
+            id="nav-tab-orders"
+            type="button"
+            onclick="switchPage('orders')"
+            class="var-chip px-3 py-1 rounded-full text-xs cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span id="nav-orders-label"></span>
+            <span id="nav-orders-count" class="px-1.5 py-0.2 rounded-full bg-latte/70 text-espresso text-[10px] font-bold">0</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Replay Immersive Opening -->
+          <button
+            type="button"
+            onclick="replayOpening()"
+            title="Opening"
+            class="var-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-latte bg-white/80 hover:bg-sand text-xs text-espresso cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 text-mocha" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span id="btn-replay-label">Intro</span>
+          </button>
+
+          <!-- MN / EN Switcher -->
+          <div class="inline-flex rounded-full bg-sand border border-latte p-0.5">
+            <button
+              type="button"
+              onclick="setLocale('mn')"
+              data-lang-pill="mn"
+              class="var-chip px-3 py-1 rounded-full text-xs cursor-pointer"
+            >MN</button>
+            <button
+              type="button"
+              onclick="setLocale('en')"
+              data-lang-pill="en"
+              class="var-chip px-3 py-1 rounded-full text-xs cursor-pointer"
+            >EN</button>
+          </div>
+
+          <!-- Selected Cup Counter Pill -->
+          <button
+            type="button"
+            onclick="openCustomizerModal(activeDrinkId)"
+            class="var-chip inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-espresso text-cream text-xs hover:bg-mocha cursor-pointer tabular-nums"
+          >
+            <span>☕</span>
+            <span id="header-cup-badge">M · ♨</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu Body -->
+    <main id="page-menu" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
+      <!-- Filter Pills + Search Row -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="category-bar" class="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Categories"></div>
+
+        <div class="relative w-full md:w-72 shrink-0">
+          <input
+            id="search-input"
+            type="search"
+            oninput="renderMenuGrid()"
+            placeholder="Latte / Матча..."
+            aria-label="Search menu"
+            class="var-chip w-full pl-10 pr-4 py-2.5 rounded-full bg-white/90 border border-latte text-sm text-espresso placeholder:text-mocha/55 focus:outline-none focus:ring-2 focus:ring-mocha"
+          />
+          <svg class="w-4 h-4 text-mocha absolute left-3.5 top-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <!-- Cart Page View -->
+    <main id="page-cart" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-6">
+      <div class="flex items-center justify-between">
+        <h2 id="cart-page-title" class="var-display-en text-3xl font-bold text-espresso"></h2>
+        <button
+          type="button"
+          onclick="switchPage('menu')"
+          class="var-chip px-4 py-2 rounded-full border border-latte bg-white/85 hover:bg-sand text-xs text-espresso cursor-pointer"
+        >+ <span id="cart-add-more-label"></span></button>
+      </div>
+
+      <div id="cart-items-list" class="space-y-3"></div>
+
+      <div id="cart-checkout-bar" class="rounded-3xl bg-white/90 border border-latte p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 tabular-nums">
+        <div class="flex items-center gap-4">
+          <span id="cart-total-label" class="text-xs uppercase tracking-[0.22em] text-mocha font-bold"></span>
+          <span id="cart-total-value" class="var-display-en text-2xl sm:text-3xl font-bold text-espresso"></span>
+        </div>
+        <button
+          id="place-order-btn"
+          type="button"
+          onclick="placeOrderFromCart()"
+          class="var-chip px-7 py-3 rounded-full bg-espresso text-cream text-xs sm:text-sm font-bold hover:bg-mocha cursor-pointer"
+        ></button>
+      </div>
+    </main>
+
+    <!-- Orders Page View -->
+    <main id="page-orders" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-6">
+      <div class="flex items-center justify-between">
+        <h2 id="orders-page-title" class="var-display-en text-3xl font-bold text-espresso"></h2>
+        <button
+          type="button"
+          onclick="switchPage('menu')"
+          class="var-chip px-4 py-2 rounded-full border border-latte bg-white/85 hover:bg-sand text-xs text-espresso cursor-pointer"
+        >+ <span id="orders-menu-btn-label"></span></button>
+      </div>
+
+      <div id="orders-list" class="space-y-4"></div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-latte/70 bg-sand/60 py-5 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto flex items-center justify-between text-xs text-mocha tabular-nums">
+        <span class="var-display-en font-bold text-espresso text-sm">FORMA</span>
+        <span>Ulaanbaatar</span>
+        <span>☕</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTERACTIVE DRINK CUSTOMIZER & POUR PREVIEW MODAL                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="customizer-modal"
+    class="fixed inset-0 z-40 hidden bg-espresso/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-drink-title"
+  >
+    <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-cream text-espresso border border-latte shadow-2xl p-5 sm:p-7 space-y-6">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-4 border-b border-latte/70 pb-4">
+        <div class="flex items-center gap-3">
+          <span id="modal-category-badge" class="px-3 py-1 rounded-full text-[11px] uppercase tracking-widest font-bold bg-sand text-espresso"></span>
+          <h2 id="modal-drink-title" class="var-display-en text-2xl sm:text-3xl font-bold"></h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeCustomizerModal()"
+          aria-label="Close"
+          class="var-chip w-9 h-9 rounded-full border border-latte bg-white flex items-center justify-center text-sm hover:bg-sand cursor-pointer"
+        >✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <!-- Left 5 Cols: Animated Pour / Cup Preview -->
+        <div class="md:col-span-5 rounded-3xl bg-espresso text-cream p-5 flex flex-col items-center justify-between min-h-[280px] relative overflow-hidden">
+          <div class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-latte/80 tabular-nums">
+            <span id="pour-size-label">M</span>
+            <span id="pour-temp-label">Hot</span>
+          </div>
+
+          <!-- Animated Cup + Pouring Stream SVG -->
+          <div class="relative my-3 flex items-center justify-center">
+            <svg class="w-40 h-44" viewBox="0 0 180 190" fill="none" aria-label="Animated Cup Pour Preview">
+              <!-- Steam / Ice indicators -->
+              <g id="steam-group">
+                <path class="steam-line" d="M68 38C64 29 72 22 68 14" stroke="#F5F0E8" stroke-width="2.2" stroke-linecap="round" />
+                <path class="steam-line" style="animation-delay: 0.6s" d="M90 35C86 26 94 19 90 11" stroke="#D7B899" stroke-width="2.2" stroke-linecap="round" />
+                <path class="steam-line" style="animation-delay: 1.2s" d="M112 38C108 29 116 22 112 14" stroke="#F5F0E8" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+
+              <!-- Pour Stream from top -->
+              <line
+                id="pour-stream"
+                x1="90"
+                y1="0"
+                x2="90"
+                y2="66"
+                stroke="#D7B899"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-dasharray="10 6"
+              >
+                <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="0.55s" repeatCount="indefinite" />
+              </line>
+
+              <!-- Cup Body (scales smoothly by size S/M/L) -->
+              <g id="cup-scale-group" style="transform-origin: 90px 156px; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);">
+                <ellipse cx="90" cy="158" rx="48" ry="8" fill="#D7B899" fill-opacity="0.35" />
+                <path
+                  d="M48 72H132L123 142C121.8 151 114.2 157 105 157H75C65.8 157 58.2 151 57 142L48 72Z"
+                  fill="#F5F0E8"
+                />
+                <!-- Liquid fill inside cup -->
+                <clipPath id="cup-inner-clip">
+                  <path d="M51 76H129L121 140C120 147.5 113.5 153 105.5 153H74.5C66.5 153 60 147.5 59 140L51 76Z" />
+                </clipPath>
+                <g clip-path="url(#cup-inner-clip)">
+                  <rect id="cup-liquid-rect" x="45" y="92" width="90" height="70" fill="#795548" style="transition: y 320ms ease, fill 260ms ease;" />
+                  <ellipse id="cup-foam-ellipse" cx="90" cy="92" rx="46" ry="6" fill="#D7B899" style="transition: cy 320ms ease, fill 260ms ease;" />
+                </g>
+                <!-- Cup Rim & Handle -->
+                <path d="M132 82H144C151.2 82 157 87.8 157 95C157 102.2 151.2 108 144 108H129" stroke="#D7B899" stroke-width="6" stroke-linecap="round" />
+                <ellipse cx="90" cy="72" rx="42" ry="7.5" stroke="#D7B899" stroke-width="2.5" fill="none" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Shot Dots Indicator -->
+          <div id="shot-dots" class="flex items-center gap-2 text-xs tabular-nums"></div>
+        </div>
+
+        <!-- Right 7 Cols: Customization Chips -->
+        <div class="md:col-span-7 space-y-5">
+          <!-- Size -->
+          <div class="space-y-2">
+            <div class="text-[11px] uppercase tracking-[0.22em] text-mocha font-bold" id="label-size">Size</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setOption('size', 'S')" data-opt-size="S" class="var-chip py-2.5 px-3 rounded-xl border text-xs sm:text-sm cursor-pointer tabular-nums">S</button>
+              <button type="button" onclick="setOption('size', 'M')" data-opt-size="M" class="var-chip py-2.5 px-3 rounded-xl border text-xs sm:text-sm cursor-pointer tabular-nums">M</button>
+              <button type="button" onclick="setOption('size', 'L')" data-opt-size="L" class="var-chip py-2.5 px-3 rounded-xl border text-xs sm:text-sm cursor-pointer tabular-nums">L +1,200</button>
+            </div>
+          </div>
+
+          <!-- Temp -->
+          <div class="space-y-2">
+            <div class="text-[11px] uppercase tracking-[0.22em] text-mocha font-bold" id="label-temp">Temp</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="setOption('temp', 'Hot')" data-opt-temp="Hot" class="var-chip py-2.5 px-3 rounded-xl border text-xs sm:text-sm cursor-pointer"></button>
+              <button type="button" onclick="setOption('temp', 'Iced')" data-opt-temp="Iced" class="var-chip py-2.5 px-3 rounded-xl border text-xs sm:text-sm cursor-pointer"></button>
+            </div>
+          </div>
+
+          <!-- Milk -->
+          <div class="space-y-2">
+            <div class="text-[11px] uppercase tracking-[0.22em] text-mocha font-bold" id="label-milk">Milk</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setOption('milk', 'Regular')" data-opt-milk="Regular" class="var-chip py-2.5 px-2.5 rounded-xl border text-xs cursor-pointer tabular-nums"></button>
+              <button type="button" onclick="setOption('milk', 'Oat')" data-opt-milk="Oat" class="var-chip py-2.5 px-2.5 rounded-xl border text-xs cursor-pointer tabular-nums"></button>
+              <button type="button" onclick="setOption('milk', 'Almond')" data-opt-milk="Almond" class="var-chip py-2.5 px-2.5 rounded-xl border text-xs cursor-pointer tabular-nums"></button>
+            </div>
+          </div>
+
+          <!-- Extra Shots -->
+          <div class="flex items-center justify-between rounded-2xl bg-white/80 border border-latte px-4 py-3">
+            <div class="flex items-center gap-2.5 tabular-nums">
+              <span class="text-xs uppercase tracking-wider font-bold text-espresso" id="label-shots">Shots</span>
+              <span class="text-xs text-mocha">+1,200</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                onclick="changeShots(-1)"
+                aria-label="Remove shot"
+                class="var-chip w-8 h-8 rounded-full border border-latte bg-cream flex items-center justify-center text-sm hover:bg-sand cursor-pointer"
+              >−</button>
+              <span id="modal-shots-val" class="w-5 text-center font-bold text-sm tabular-nums">0</span>
+              <button
+                type="button"
+                onclick="changeShots(1)"
+                aria-label="Add shot"
+          <!-- Live Price + Add to Cart CTA -->
+          <div class="pt-3 border-t border-latte flex items-center justify-between gap-3">
+            <span id="modal-live-price" class="var-display-en text-3xl sm:text-4xl font-bold text-espresso tabular-nums">8,900</span>
+            <button
+              id="modal-add-cart-btn"
+              type="button"
+              onclick="addCustomizedToCart()"
+              class="var-chip px-6 py-3 rounded-full bg-espresso text-cream text-xs sm:text-sm font-bold hover:bg-mocha cursor-pointer tabular-nums"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT: DATA, PHOTO/SVG FALLBACKS, VARIABLE FONTS, CART & ORDERS    -->
+  <!-- ===================================================================== -->
+  <script>
+    const MENU_ITEMS = [
+      {
+        id: 'classic-latte',
+        category: 'latte',
+        price: 8900,
+        nameMn: 'Классик Латте',
+        nameEn: 'Classic Latte',
+        tagMn: 'Латте',
+        tagEn: 'Latte',
+        photoUrl: 'https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&w=900&q=80',
+        liquidHex: '#795548',
+        foamHex: '#F5F0E8',
+      },
+      {
+        id: 'uji-matcha',
+        category: 'matcha',
+        price: 10900,
+        nameMn: 'Ужи Матча',
+        nameEn: 'Uji Matcha',
+        tagMn: 'Матча',
+        tagEn: 'Matcha',
+        photoUrl: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80',
+        liquidHex: '#66745B',
+        foamHex: '#E3ECD9',
+      },
+      {
+        id: 'double-espresso',
+        category: 'espresso',
+        price: 6200,
+        nameMn: 'Давхар Эспрессо',
+        nameEn: 'Double Espresso',
+        tagMn: 'Эспрессо',
+        tagEn: 'Espresso',
+        photoUrl: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=900&q=80',
+        liquidHex: '#231812',
+        foamHex: '#D7B899',
+      },
+      {
+        id: 'iced-cold-brew',
+        category: 'cold',
+        price: 9200,
+        nameMn: 'Хүйтэн Кофе',
+        nameEn: 'Cold Brew',
+        tagMn: 'Хүйтэн',
+        tagEn: 'Cold',
+        photoUrl: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80',
+        liquidHex: '#170F0B',
+        foamHex: '#D7B899',
+      },
+      {
+        id: 'caramel-cortado',
+        category: 'latte',
+        price: 9400,
+        nameMn: 'Карамель Кортадо',
+        nameEn: 'Caramel Cortado',
+        tagMn: 'Латте',
+        tagEn: 'Latte',
+        photoUrl: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80',
+        liquidHex: '#795548',
+        foamHex: '#D7B899',
+      },
+      {
+        id: 'butter-croissant',
+        category: 'pastry',
+        price: 7400,
+        nameMn: 'Круассан',
+        nameEn: 'Butter Croissant',
+        tagMn: 'Нарийн боов',
+        tagEn: 'Pastry',
+        photoUrl: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+        liquidHex: '#D7B899',
+        foamHex: '#F5F0E8',
+      },
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', mn: 'Бүгд', en: 'All' },
+      { id: 'espresso', mn: 'Эспрессо', en: 'Espresso' },
+      { id: 'latte', mn: 'Латте', en: 'Latte' },
+      { id: 'matcha', mn: 'Матча', en: 'Matcha' },
+      { id: 'cold', mn: 'Хүйтэн', en: 'Cold' },
+      { id: 'pastry', mn: 'Нарийн боов', en: 'Pastry' },
+    ];
+
+    const SIZE_ADD = { S: 0, M: 0, L: 1200 };
+    const MILK_ADD = { Regular: 0, Oat: 1500, Almond: 1500 };
+    const SHOT_COST = 1200;
+    const CART_STORAGE_KEY = 'forma_cart_v1';
+    const ORDERS_STORAGE_KEY = 'forma_orders_v1';
+    const ORDER_STAGES = ['accepted', 'preparing', 'ready', 'completed'];
+
+    let locale = 'mn';
+    let activePage = 'menu';
+    let activeCategory = 'all';
+    let activeDrinkId = MENU_ITEMS[0].id;
+    let cupConfig = {
+      size: 'M',
+      temp: 'Hot',
+      milk: 'Regular',
+      shots: 0,
+    };
+    let cartItems = [];
+    let ordersList = [];
+
+    function formatPrice(val) {
+      return `${Number(val).toLocaleString('en-US')}`;
+    }
+
+    function loadPersistedState() {
+      try {
+        const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+        if (Array.isArray(savedCart)) cartItems = savedCart;
+      } catch (_) {
+        cartItems = [];
+      }
+      try {
+        const savedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+        if (Array.isArray(savedOrders)) ordersList = savedOrders;
+      } catch (_) {
+        ordersList = [];
+      }
+    }
+
+    function saveCartState() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+      } catch (_) {}
+      syncNavCounts();
+    }
+
+    function saveOrdersState() {
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersList));
+      } catch (_) {}
+      syncNavCounts();
+    }
+
+    function syncNavCounts() {
+      const totalQty = cartItems.reduce((sum, entry) => sum + entry.qty, 0);
+      document.getElementById('nav-cart-count').textContent = String(totalQty);
+      document.getElementById('nav-orders-count').textContent = String(ordersList.length);
+    }
+
+    function switchPage(page) {
+      activePage = ['menu', 'cart', 'orders'].includes(page) ? page : 'menu';
+      document.getElementById('page-menu').classList.toggle('hidden', activePage !== 'menu');
+      document.getElementById('page-cart').classList.toggle('hidden', activePage !== 'cart');
+      document.getElementById('page-orders').classList.toggle('hidden', activePage !== 'orders');
+
+      ['menu', 'cart', 'orders'].forEach((id) => {
+        const btn = document.getElementById(`nav-tab-${id}`);
+        const isAct = activePage === id;
+        btn.setAttribute('data-active', isAct ? 'true' : 'false');
+        btn.className = `var-chip px-3 py-1 rounded-full text-xs cursor-pointer inline-flex items-center gap-1.5 ${
+          isAct ? 'bg-espresso text-cream' : 'text-espresso hover:bg-cream/70'
+        }`;
+      });
+
+      if (activePage === 'cart') renderCartPage();
+      if (activePage === 'orders') renderOrdersPage();
+    }
+
+    function getItemById(id) {
+      return MENU_ITEMS.find((i) => i.id === id) || MENU_ITEMS[0];
+    }
+
+    function computeCustomizedPrice(basePrice) {
+      return (
+        basePrice +
+        (SIZE_ADD[cupConfig.size] || 0) +
+        (MILK_ADD[cupConfig.milk] || 0) +
+        cupConfig.shots * SHOT_COST
+      );
+    }
+
+    // Reliable inline SVG data-URI fallback so every card always renders crisp visual art
+    function buildFallbackSvgDataUri(item) {
+      const bg = item.liquidHex || '#231812';
+      const accent = item.foamHex || '#D7B899';
+      const label = item.nameEn.toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="#EAE2D3"/>
+        <circle cx="400" cy="300" r="190" fill="${bg}"/>
+        <circle cx="400" cy="300" r="135" fill="none" stroke="${accent}" stroke-width="6" stroke-dasharray="14 10"/>
+        <ellipse cx="400" cy="300" rx="76" ry="52" fill="${accent}"/>
+        <path d="M362 300 Q400 265 438 300 Q400 335 362 300 Z" fill="${bg}"/>
+        <text x="400" y="545" text-anchor="middle" fill="#231812" font-family="Georgia, serif" font-size="24" letter-spacing="6">${label}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    // Language switch
+    function setLocale(next) {
+      locale = next === 'en' ? 'en' : 'mn';
+      document.documentElement.lang = locale;
+
+      document.querySelectorAll('[data-lang-pill]').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-lang-pill') === locale;
+        btn.setAttribute('data-active', isCurrent ? 'true' : 'false');
+        btn.className = `var-chip px-3 py-1 rounded-full text-xs cursor-pointer ${
+          isCurrent ? 'bg-latte text-espresso' : 'text-mocha hover:text-espresso'
+        }`;
+      });
+
+      document.getElementById('nav-tab-menu').textContent = locale === 'mn' ? 'Цэс' : 'Menu';
+      document.getElementById('nav-cart-label').textContent = locale === 'mn' ? 'Сагс' : 'Cart';
+      document.getElementById('nav-orders-label').textContent = locale === 'mn' ? 'Захиалга' : 'Orders';
+      document.getElementById('cart-page-title').textContent = locale === 'mn' ? 'Сагс' : 'Cart';
+      document.getElementById('cart-add-more-label').textContent = locale === 'mn' ? 'Цэс' : 'Menu';
+      document.getElementById('cart-total-label').textContent = locale === 'mn' ? 'Нийт' : 'Total';
+      document.getElementById('place-order-btn').textContent = locale === 'mn' ? 'Захиалах' : 'Order';
+      document.getElementById('orders-page-title').textContent = locale === 'mn' ? 'Захиалга' : 'Orders';
+      document.getElementById('orders-menu-btn-label').textContent = locale === 'mn' ? 'Цэс' : 'Menu';
+      document.getElementById('modal-add-cart-btn').textContent = locale === 'mn' ? '+ Сагс' : '+ Cart';
+
+      const heroWord = document.getElementById('open-hero-word');
+      const openTag = document.getElementById('open-tag');
+      if (locale === 'mn') {
+        heroWord.classList.remove('var-display-en');
+        heroWord.classList.add('var-display-mn');
+        heroWord.textContent = 'ФОРМА';
+        if (openTag) openTag.textContent = 'Улаанбаатар';
+        document.getElementById('opening-enter-btn').textContent = 'Орох';
+        document.getElementById('opening-skip-btn').textContent = 'Алгасах';
+        document.getElementById('btn-replay-label').textContent = 'Эхлэл';
+        document.getElementById('search-input').placeholder = 'Латте / Матча...';
+      } else {
+        heroWord.classList.remove('var-display-mn');
+        heroWord.classList.add('var-display-en');
+        heroWord.textContent = 'FORMA';
+        if (openTag) openTag.textContent = 'Roastery';
+        document.getElementById('opening-enter-btn').textContent = 'Enter';
+        document.getElementById('opening-skip-btn').textContent = 'Skip';
+        document.getElementById('btn-replay-label').textContent = 'Intro';
+        document.getElementById('search-input').placeholder = 'Latte / Matcha...';
+      }
+      const openingFooter = document.getElementById('opening-footer');
+      if (openingFooter) {
+        openingFooter.textContent = '';
+      }
+
+      renderCategories();
+      renderMenuGrid();
+      if (activePage === 'cart') renderCartPage();
+      if (activePage === 'orders') renderOrdersPage();
+      if (!document.getElementById('customizer-modal').classList.contains('hidden')) {
+        syncCustomizerUI(false);
+      }
+      syncHeaderBadge();
+      syncNavCounts();
+    }
+
+    // Opening controls
+    function enterMenu() {
+      const overlay = document.getElementById('opening-page');
+      overlay.style.opacity = '0';
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 360);
+    }
+
+    function replayOpening() {
+      const overlay = document.getElementById('opening-page');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        overlay.style.opacity = '1';
+      });
+      pulseOpeningBeans();
+    }
+
+    function populateOpeningBeans() {
+      const layer = document.getElementById('opening-beans-layer');
+      layer.innerHTML = '';
+      const count = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 5 : 18;
+
+      for (let i = 0; i < count; i++) {
+        const bean = document.createElement('div');
+        bean.className = 'opening-bean';
+        const w = 16 + (i % 4) * 5;
+        const h = Math.round(w * 0.66);
+        const leftPct = 8 + ((i * 19) % 84);
+        const topPct = 12 + ((i * 29) % 76);
+        const depth = (0.4 + (i % 5) * 0.25).toFixed(2);
+        const rot = (i * 47) % 360;
+        const dur = (5.5 + (i % 5) * 1.3).toFixed(1) + 's';
+        const dx = (i % 2 === 0 ? 14 : -14) + 'px';
+        const dy = (i % 3 === 0 ? -18 : 16) + 'px';
+
+        bean.style.width = `${w}px`;
+        bean.style.height = `${h}px`;
+        bean.style.left = `${leftPct}%`;
+        bean.style.top = `${topPct}%`;
+        bean.style.setProperty('--depth', depth);
+        bean.style.setProperty('--base-rot', `${rot}deg`);
+        bean.style.setProperty('--dur', dur);
+        bean.style.setProperty('--drift-x', dx);
+        bean.style.setProperty('--drift-y', dy);
+        bean.style.animationDelay = `${(i * 0.22).toFixed(2)}s`;
+
+        layer.appendChild(bean);
+      }
+    }
+
+    function pulseOpeningBeans() {
+      document.querySelectorAll('.opening-bean').forEach((el, idx) => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+        el.style.animationDelay = `${(idx * 0.04).toFixed(2)}s`;
+      });
+    }
+
+    // Parallax via pointer move & drag on opening stage
+    function bindOpeningParallax() {
+      const stage = document.getElementById('opening-stage');
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      const applyOffset = (clientX, clientY) => {
+        const nx = (clientX / Math.max(1, window.innerWidth) - 0.5) * 44;
+        const ny = (clientY / Math.max(1, window.innerHeight) - 0.5) * 44;
+        document.documentElement.style.setProperty('--px', `${nx.toFixed(1)}px`);
+        document.documentElement.style.setProperty('--py', `${ny.toFixed(1)}px`);
+      };
+
+      stage.addEventListener('pointermove', (e) => {
+        if (dragging) {
+          const dx = (e.clientX - startX) * 0.35;
+          const dy = (e.clientY - startY) * 0.35;
+          document.documentElement.style.setProperty('--px', `${dx.toFixed(1)}px`);
+          document.documentElement.style.setProperty('--py', `${dy.toFixed(1)}px`);
+        } else {
+          applyOffset(e.clientX, e.clientY);
+        }
+      });
+
+      stage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragging = false;
+      });
+    }
+
+    // Scroll-linked variable font weight modulation
+    function bindScrollFontAxis() {
+      window.addEventListener(
+        'scroll',
+        () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          const weight = Math.round(450 + ratio * 250);
+          document.documentElement.style.setProperty('--scroll-wght', String(weight));
+        },
+        { passive: true }
+      );
+    }
+
+    // Categories
+    function renderCategories() {
+      const bar = document.getElementById('category-bar');
+      bar.innerHTML = CATEGORIES.map((cat) => {
+        const active = activeCategory === cat.id;
+        const label = locale === 'mn' ? cat.mn : cat.en;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.id}')"
+            data-active="${active ? 'true' : 'false'}"
+            class="var-chip shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer ${
+              active
+                ? 'bg-espresso text-cream shadow-xs'
+                : 'bg-white/85 border border-latte text-espresso hover:bg-sand'
+            }"
+          >${label}</button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderCategories();
+      renderMenuGrid();
+    }
+
+    // Menu grid
+    function renderMenuGrid() {
+      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const grid = document.getElementById('menu-grid');
+
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const text = `${item.nameMn} ${item.nameEn} ${item.tagMn} ${item.tagEn}`.toLowerCase();
+        const matchQuery = !query || text.includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white/75 border border-latte p-12 text-center text-sm text-mocha tabular-nums">
+            0
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item, idx) => {
+          const title = locale === 'mn' ? item.nameMn : item.nameEn;
+          const fallbackSrc = buildFallbackSvgDataUri(item);
+
+          return `
+            <article
+              onclick="openCustomizerModal('${item.id}')"
+              style="animation-delay: ${Math.min(idx * 55, 300)}ms"
+              class="card-enter group rounded-3xl bg-white/90 border border-latte/80 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+                <img
+                  src="${item.photoUrl}"
+                  alt="${title}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${fallbackSrc}'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                />
+              </div>
+
+              <div class="p-5 flex items-center justify-between gap-3">
+                <h2 class="${
+                  locale === 'mn' ? 'var-display-mn' : 'var-display-en'
+                } text-xl sm:text-2xl font-bold text-espresso group-hover:text-mocha transition-colors">
+                  ${title}
+                </h2>
+                <span class="px-3.5 py-1.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-bold tabular-nums shrink-0">
+                  ${formatPrice(item.price)}
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Cart & Order actions
+    function addCustomizedToCart() {
+      const item = getItemById(activeDrinkId);
+      const unitPrice = computeCustomizedPrice(item.price);
+      const specKey = `${item.id}|${cupConfig.size}|${cupConfig.temp}|${cupConfig.milk}|${cupConfig.shots}`;
+      const existing = cartItems.find((c) => c.key === specKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cartItems.push({
+          key: specKey,
+          itemId: item.id,
+          size: cupConfig.size,
+          temp: cupConfig.temp,
+          milk: cupConfig.milk,
+          shots: cupConfig.shots,
+          unitPrice,
+          qty: 1,
+        });
+      }
+
+      saveCartState();
+      closeCustomizerModal();
+      switchPage('cart');
+    }
+
+    function updateCartQty(index, delta) {
+      const entry = cartItems[index];
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) {
+        cartItems.splice(index, 1);
+      }
+      saveCartState();
+      renderCartPage();
+    }
+
+    function removeCartItem(index) {
+      if (index < 0 || index >= cartItems.length) return;
+      cartItems.splice(index, 1);
+      saveCartState();
+      renderCartPage();
+    }
+
+    function formatSpecSummary(entry) {
+      const milkLabel =
+        entry.milk === 'Regular'
+          ? (locale === 'mn' ? 'Энгийн' : 'Regular')
+          : entry.milk === 'Oat'
+          ? (locale === 'mn' ? 'Овъёос' : 'Oat')
+          : (locale === 'mn' ? 'Бүйлс' : 'Almond');
+      const tempSymbol = entry.temp === 'Iced' ? '❄' : '♨';
+      const shotText = entry.shots > 0 ? ` · +${entry.shots}` : '';
+      return `${entry.size} · ${tempSymbol} · ${milkLabel}${shotText}`;
+    }
+
+    function renderCartPage() {
+      const listEl = document.getElementById('cart-items-list');
+      const totalEl = document.getElementById('cart-total-value');
+      const checkoutBtn = document.getElementById('place-order-btn');
+
+      if (cartItems.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-3xl bg-white/75 border border-latte p-10 text-center text-sm text-mocha tabular-nums">
+            0
+          </div>
+        `;
+        totalEl.textContent = formatPrice(0);
+        checkoutBtn.disabled = true;
+        checkoutBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      checkoutBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+
+      let grandTotal = 0;
+      listEl.innerHTML = cartItems
+        .map((entry, idx) => {
+          const item = getItemById(entry.itemId);
+          const title = locale === 'mn' ? item.nameMn : item.nameEn;
+          const lineTotal = entry.unitPrice * entry.qty;
+          grandTotal += lineTotal;
+
+          return `
+            <div class="rounded-2xl bg-white/90 border border-latte p-4 flex flex-wrap items-center justify-between gap-3 tabular-nums">
+              <div class="space-y-0.5">
+                <div class="${locale === 'mn' ? 'var-display-mn' : 'var-display-en'} text-lg font-bold text-espresso">${title}</div>
+                <div class="text-xs text-mocha">${formatSpecSummary(entry)}</div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="inline-flex items-center gap-2 rounded-full bg-sand border border-latte px-2 py-1">
+                  <button
+                    type="button"
+                    onclick="updateCartQty(${idx}, -1)"
+                    class="var-chip w-6 h-6 rounded-full bg-white text-espresso text-xs flex items-center justify-center cursor-pointer"
+                  >−</button>
+                  <span class="w-5 text-center text-xs font-bold">${entry.qty}</span>
+                  <button
+                    type="button"
+                    onclick="updateCartQty(${idx}, 1)"
+                    class="var-chip w-6 h-6 rounded-full bg-white text-espresso text-xs flex items-center justify-center cursor-pointer"
+                  >+</button>
+                </div>
+
+                <span class="font-bold text-sm text-espresso min-w-[4.5rem] text-right">${formatPrice(lineTotal)}</span>
+
+                <button
+                  type="button"
+                  onclick="removeCartItem(${idx})"
+                  aria-label="Remove"
+                  class="var-chip w-7 h-7 rounded-full border border-latte text-xs text-mocha hover:text-espresso hover:bg-sand flex items-center justify-center cursor-pointer"
+                >✕</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      totalEl.textContent = formatPrice(grandTotal);
+    }
+
+    function getStageLabel(stage) {
+      const map = {
+        accepted: locale === 'mn' ? 'Хүлээн авсан' : 'Accepted',
+        preparing: locale === 'mn' ? 'Бэлтгэж байна' : 'Preparing',
+        ready: locale === 'mn' ? 'Бэлэн' : 'Ready',
+        completed: locale === 'mn' ? 'Дууссан' : 'Done',
+      };
+      return map[stage] || stage;
+    }
+
+    function placeOrderFromCart() {
+      if (cartItems.length === 0) return;
+      const total = cartItems.reduce((sum, entry) => sum + entry.unitPrice * entry.qty, 0);
+      const nextNum = 1001 + ordersList.length;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const newOrder = {
+        id: `ORD-${Date.now()}`,
+        code: `#${nextNum}`,
+        time: timeStr,
+        status: 'accepted',
+        total,
+        items: cartItems.map((c) => ({ ...c })),
+      };
+
+      ordersList.unshift(newOrder);
+      cartItems = [];
+      saveCartState();
+      saveOrdersState();
+      switchPage('orders');
+    }
+
+    function advanceOrderStatus(orderId) {
+      const target = ordersList.find((o) => o.id === orderId);
+      if (!target) return;
+      const idx = ORDER_STAGES.indexOf(target.status);
+      if (idx >= 0 && idx < ORDER_STAGES.length - 1) {
+        target.status = ORDER_STAGES[idx + 1];
+        saveOrdersState();
+        renderOrdersPage();
+      }
+    }
+
+    function renderOrdersPage() {
+      const container = document.getElementById('orders-list');
+      if (ordersList.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-3xl bg-white/75 border border-latte p-10 text-center text-sm text-mocha tabular-nums">
+            0
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = ordersList
+        .map((order) => {
+          const stageIdx = ORDER_STAGES.indexOf(order.status);
+          const canAdvance = stageIdx >= 0 && stageIdx < ORDER_STAGES.length - 1;
+          const nextStage = canAdvance ? ORDER_STAGES[stageIdx + 1] : null;
+
+          const linesHtml = order.items
+            .map((entry) => {
+              const item = getItemById(entry.itemId);
+              const title = locale === 'mn' ? item.nameMn : item.nameEn;
+              return `
+                <div class="flex items-center justify-between text-xs sm:text-sm py-1 border-b border-latte/40 last:border-none tabular-nums">
+                  <span class="font-medium text-espresso">${entry.qty}× ${title} <span class="text-mocha text-xs">(${formatSpecSummary(entry)})</span></span>
+                  <span class="font-bold text-espresso">${formatPrice(entry.unitPrice * entry.qty)}</span>
+                </div>
+              `;
+            })
+            .join('');
+
+          return `
+            <article class="rounded-3xl bg-white/90 border border-latte p-5 space-y-4 tabular-nums">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="var-display-en text-xl font-bold text-espresso">${order.code}</span>
+                  <span class="text-xs text-mocha">${order.time}</span>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                    order.status === 'ready'
+                      ? 'bg-matcha text-cream'
+                      : order.status === 'completed'
+                      ? 'bg-sand text-mocha'
+                      : 'bg-latte/60 text-espresso'
+                  }">${getStageLabel(order.status)}</span>
+
+                  ${
+                    canAdvance
+                      ? `<button
+                          type="button"
+                          onclick="advanceOrderStatus('${order.id}')"
+                          class="var-chip px-3.5 py-1 rounded-full bg-espresso text-cream text-xs hover:bg-mocha cursor-pointer"
+                        >→ ${getStageLabel(nextStage)}</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+
+              <div class="space-y-1">${linesHtml}</div>
+
+              <div class="flex items-center justify-between pt-1 text-sm font-bold text-espresso">
+                <span>${locale === 'mn' ? 'Нийт' : 'Total'}</span>
+                <span>${formatPrice(order.total)}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Customizer modal
+    function openCustomizerModal(itemId) {
+      activeDrinkId = itemId || activeDrinkId;
+      document.getElementById('customizer-modal').classList.remove('hidden');
+      syncCustomizerUI(true);
+    }
+
+    function closeCustomizerModal() {
+      document.getElementById('customizer-modal').classList.add('hidden');
+    }
+
+    function setOption(key, val) {
+      cupConfig[key] = val;
+      syncCustomizerUI(true);
+    }
+
+    function changeShots(delta) {
+      cupConfig.shots = Math.min(4, Math.max(0, cupConfig.shots + delta));
+      syncCustomizerUI(true);
+    }
+
+    function syncHeaderBadge() {
+      const badge = document.getElementById('header-cup-badge');
+      const tempSymbol = cupConfig.temp === 'Iced' ? '❄' : '♨';
+      badge.textContent = `${cupConfig.size} · ${tempSymbol}`;
+    }
+
+    function syncCustomizerUI(animatePrice) {
+      const item = getItemById(activeDrinkId);
+      const titleEl = document.getElementById('modal-drink-title');
+      titleEl.className = `${locale === 'mn' ? 'var-display-mn' : 'var-display-en'} text-2xl sm:text-3xl font-bold`;
+      titleEl.textContent = locale === 'mn' ? item.nameMn : item.nameEn;
+
+      document.getElementById('label-size').textContent = locale === 'mn' ? 'Хэмжээ' : 'Size';
+      document.getElementById('label-temp').textContent = locale === 'mn' ? 'Температур' : 'Temp';
+      document.getElementById('label-milk').textContent = locale === 'mn' ? 'Сүү' : 'Milk';
+      document.getElementById('label-shots').textContent = locale === 'mn' ? 'Шот' : 'Shots';
+
+      document.querySelectorAll('[data-opt-size]').forEach((btn) => {
+        const s = btn.getAttribute('data-opt-size');
+        const active = cupConfig.size === s;
+        btn.setAttribute('data-active', active ? 'true' : 'false');
+        btn.className = `var-chip py-2.5 px-3 rounded-xl border text-xs sm:text-sm cursor-pointer tabular-nums ${
+          active ? 'bg-espresso text-cream border-espresso' : 'bg-white/80 text-espresso border-latte hover:bg-sand'
+        }`;
+      });
+
+      document.querySelectorAll('[data-opt-temp]').forEach((btn) => {
+        const t = btn.getAttribute('data-opt-temp');
+        const active = cupConfig.temp === t;
+        btn.setAttribute('data-active', active ? 'true' : 'false');
+        btn.textContent =
+          t === 'Hot'
+            ? (locale === 'mn' ? 'Халуун' : 'Hot')
+            : (locale === 'mn' ? 'Хүйтэн' : 'Iced');
+        btn.className = `var-chip py-2.5 px-3 rounded-xl border text-xs sm:text-sm cursor-pointer ${
+          active ? 'bg-espresso text-cream border-espresso' : 'bg-white/80 text-espresso border-latte hover:bg-sand'
+        }`;
+      });
+
+      document.querySelectorAll('[data-opt-milk]').forEach((btn) => {
+        const m = btn.getAttribute('data-opt-milk');
+        const active = cupConfig.milk === m;
+        btn.setAttribute('data-active', active ? 'true' : 'false');
+        const extra = MILK_ADD[m] > 0 ? ` +${MILK_ADD[m].toLocaleString('en-US')}` : '';
+        const baseName =
+          m === 'Regular'
+            ? (locale === 'mn' ? 'Энгийн' : 'Regular')
+            : m === 'Oat'
+            ? (locale === 'mn' ? 'Овъёос' : 'Oat')
+            : (locale === 'mn' ? 'Бүйлс' : 'Almond');
+        btn.textContent = `${baseName}${extra}`;
+        btn.className = `var-chip py-2.5 px-2.5 rounded-xl border text-xs cursor-pointer tabular-nums ${
+          active ? 'bg-espresso text-cream border-espresso' : 'bg-white/80 text-espresso border-latte hover:bg-sand'
+        }`;
+      });
+
+      document.getElementById('modal-shots-val').textContent = String(cupConfig.shots);
+      document.getElementById('shot-dots').innerHTML = Array.from({ length: 4 }, (_, i) => {
+        const lit = i < cupConfig.shots;
+        return `<span class="w-2.5 h-2.5 rounded-full transition-transform ${
+          lit ? 'bg-latte scale-110' : 'bg-cream/20'
+        }"></span>`;
+      }).join('');
+
+      // Pour / Cup visual animation updates
+      const scaleMap = { S: 0.88, M: 1.0, L: 1.12 };
+      const cupGroup = document.getElementById('cup-scale-group');
+      cupGroup.style.transform = `scale(${scaleMap[cupConfig.size] || 1})`;
+
+      const liquidFill =
+        cupConfig.milk === 'Oat' || cupConfig.milk === 'Almond'
+          ? '#D7B899'
+          : item.liquidHex;
+      const foamFill =
+        cupConfig.temp === 'Iced' ? '#EAE2D3' : item.foamHex;
+
+      const liquidRect = document.getElementById('cup-liquid-rect');
+      const foamEllipse = document.getElementById('cup-foam-ellipse');
+      const fillTopY = cupConfig.size === 'L' ? 80 : cupConfig.size === 'S' ? 104 : 92;
+
+      liquidRect.setAttribute('fill', liquidFill);
+      liquidRect.setAttribute('y', String(fillTopY));
+      foamEllipse.setAttribute('fill', foamFill);
+      foamEllipse.setAttribute('cy', String(fillTopY));
+
+      document.getElementById('steam-group').style.opacity = cupConfig.temp === 'Hot' ? '1' : '0.15';
+      document.getElementById('pour-size-label').textContent = cupConfig.size;
+      document.getElementById('pour-temp-label').textContent = cupConfig.temp;
+
+      const total = computeCustomizedPrice(item.price);
+      const priceEl = document.getElementById('modal-live-price');
+      priceEl.textContent = formatPrice(total);
+      if (animatePrice) {
+        priceEl.classList.remove('price-pop');
+        void priceEl.offsetWidth;
+        priceEl.classList.add('price-pop');
+      }
+
+      syncHeaderBadge();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      populateOpeningBeans();
+      bindOpeningParallax();
+      bindScrollFontAxis();
+      setLocale('mn');
+      switchPage('menu');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCustomizerModal();
+      }
+    });
+  </script>
+</body>
+</html>
