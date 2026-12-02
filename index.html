@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@300..800&family=Noto+Sans:wght@300..800&family=Noto+Serif:wght@400..800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap"
     rel="stylesheet"
   />
   <script>
@@ -52,7 +52,7 @@
       margin: 0;
       background-color: var(--cream);
       color: var(--espresso);
-      font-family: 'Manrope', 'Noto Sans', sans-serif;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
       font-variation-settings: "wght" var(--scroll-wght);
       transition: font-variation-settings 240ms cubic-bezier(0.22, 1, 0.36, 1);
       overflow-x: hidden;
@@ -64,7 +64,7 @@
 
     /* Variable typography & kinetic transitions */
     .var-display-en {
-      font-family: 'Bodoni Moda', 'Noto Serif', Georgia, serif;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
       font-variation-settings: "opsz" 72, "wght" 650;
       transition: font-variation-settings 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms ease;
     }
@@ -74,13 +74,13 @@
     }
 
     .var-display-mn {
-      font-family: 'Noto Serif', 'Bodoni Moda', Georgia, serif;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
       font-variation-settings: "wght" 650;
       transition: font-variation-settings 300ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .var-chip {
-      font-family: 'Manrope', 'Noto Sans', sans-serif;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
       font-variation-settings: "wght" 520;
       transition: font-variation-settings 180ms ease, transform 180ms ease, background-color 180ms ease, color 180ms ease;
     }
@@ -200,7 +200,9 @@
       }
     }
   </style>
-</head>
+<style>
+body{font-variation-settings:normal;transition:background-color .25s,color .25s} .var-display-en,.var-display-mn,.var-chip{font-variation-settings:normal} #menu-view header{background:var(--forma-bg,#F5F0E8);backdrop-filter:none} #menu-view header>div{height:auto;min-height:64px;flex-wrap:wrap;padding-block:12px} .forma-nav{display:flex;gap:20px;align-items:center;overflow:auto;padding:14px max(20px,5vw);background:var(--forma-bg,#F5F0E8);font-size:14px;white-space:nowrap} .forma-nav a:hover{text-decoration:underline} .forma-hero,.forma-section{padding:clamp(32px,7vw,100px) max(20px,7vw);background:var(--forma-bg,#F5F0E8)} .forma-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;background:var(--forma-alt,#EAE2D3)} .forma-hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px} .forma-hero h1{font-size:clamp(38px,6vw,86px);font-weight:800;line-height:1.12;margin:20px 0} .forma-section h2{font-size:clamp(28px,4vw,52px);font-weight:800;margin-bottom:20px} .forma-section p,.forma-hero p{max-width:65ch;line-height:1.8;margin-bottom:20px} .forma-section:nth-of-type(even){background:var(--forma-alt,#EAE2D3)} .forma-action,.forma-links button{background:#795548;color:#F5F0E8;border-radius:14px;padding:12px 20px;margin:8px 0} .forma-links,.forma-products{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0} .forma-links a{border-bottom:1px solid;padding:12px} .forma-products button{flex:1 1 150px;text-align:left} .forma-products img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px} .forma-marquee{overflow:hidden;background:#795548;color:#F5F0E8;position:relative;padding:24px 0;font-size:28px} .forma-marquee>div{display:flex;width:max-content;animation:formaMove 28s linear infinite} .forma-marquee span{white-space:nowrap} .forma-marquee button{position:absolute;right:8px;top:8px;background:#231812;border-radius:8px;padding:4px 10px} .forma-marquee.paused>div{animation-play-state:paused}@keyframes formaMove{to{transform:translateX(-50%)}} .forma-section details{border-bottom:1px solid #B48A68;padding:18px 0} .forma-section summary{cursor:pointer} #menu-grid article{border-radius:16px;box-shadow:none;background:transparent} .rounded-full{border-radius:12px} .opening-bean,.light-orb{border-radius:50%} [data-theme=latte]{--forma-bg:#EAE2D3;--forma-alt:#D7B899} [data-theme=roast]{--forma-bg:#231812;--forma-alt:#493328} [data-theme=roast] body,[data-theme=roast] #menu-view{background:#231812;color:#F5F0E8} [data-theme=roast] #menu-view .text-espresso,[data-theme=roast] #menu-view .text-mocha{color:#F5F0E8} [data-theme=roast] #menu-view [class*="bg-white"],[data-theme=roast] #menu-view .bg-sand{background:#493328;color:#F5F0E8} [data-theme=roast] #menu-view .bg-latte{color:#231812} @media(max-width:700px){.forma-hero{grid-template-columns:1fr}.forma-hero img{aspect-ratio:4/3}.forma-nav{gap:14px}} @media(prefers-reduced-motion:reduce){.forma-marquee>div{animation:none}html{scroll-behavior:auto}}
+</style></head>
 <body class="bg-cream text-espresso antialiased selection:bg-latte selection:text-espresso">
 
   <!-- ===================================================================== -->
@@ -231,7 +233,7 @@
     <!-- Top Minimal Bar: Brand Mark + MN/EN + Skip -->
     <div class="relative z-10 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-latte"></span>
+        
         <span class="var-display-en text-lg sm:text-xl font-bold tracking-wider">FORMA</span>
         <span class="text-[11px] uppercase tracking-[0.26em] text-latte/80 tabular-nums">UB</span>
       </div>
@@ -302,10 +304,10 @@
         <div class="flex items-center gap-3">
           <button
             type="button"
-            onclick="switchPage('menu')"
+            onclick="switchPage('home')"
             class="var-display-en text-2xl font-bold tracking-tight text-espresso cursor-pointer"
           >FORMA</button>
-          <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-matcha"></span>
+          
           <span class="hidden sm:inline text-[11px] uppercase tracking-[0.24em] text-mocha font-semibold">Ulaanbaatar</span>
         </div>
 
@@ -380,7 +382,7 @@
       </div>
     </header>
 
-    <!-- Menu Body -->
+    <nav id="forma-nav" aria-label="FORMA" class="forma-nav"><a href="#home" data-mn="Нүүр" data-en="Home"></a><a href="#about" data-mn="Бидний тухай" data-en="About"></a><a href="#brand" data-mn="Брэнд" data-en="Brand"></a><a href="#branches" data-mn="Салбар" data-en="Locations"></a><a href="#services" data-mn="Үйлчилгээ" data-en="Services"></a><a href="#career" data-mn="Карьер" data-en="Careers"></a><a href="#responsibility" data-mn="Хариуцлагатай хөгжил" data-en="Responsibility"></a><a href="#partnership" data-mn="Хамтын ажиллагаа" data-en="Partnerships"></a><button onclick="cycleFormaTheme()" aria-label="Theme">◐</button></nav><main id="page-home"><section class="forma-hero"><div><p data-mn="Кофе　 Амт　 Мэдрэмж" data-en="Coffee　 Taste　 Feeling"></p><h1 id="forma-headline" data-mn="Аяга бүрд дулаан мэдрэмж." data-en="Warmth in every cup."></h1><p data-mn="Forma нь кофены амт, тухтай орчин, өдөр тутмын нандин мөчүүдийг нэг дор нэгтгэсэн кофе брэнд юм." data-en="Coffee, comfort and everyday moments."></p><button class="forma-action" onclick="switchPage('menu')" data-mn="Кофе захиалах" data-en="Order coffee"></button> <a href="#about" data-mn="Брэндтэй танилцах" data-en="Discover Forma"></a></div><img alt="Coffee" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1000&q=85"></section><section class="forma-stats" hidden id="forma-stats"></section><div class="forma-marquee"><div><span data-mn="Шинэхэн кофе　 Тухтай орчин　 FORMA　 Халуун дулаан мэдрэмж　" data-en="Fresh coffee　 Cozy moments　 FORMA　 Warmth　"></span><span aria-hidden="true" data-mn="Шинэхэн кофе　 Тухтай орчин　 FORMA　 Халуун дулаан мэдрэмж　" data-en="Fresh coffee　 Cozy moments　 FORMA　 Warmth　"></span></div><button onclick="this.parentElement.classList.toggle('paused')" aria-label="Pause motion">Ⅱ</button></div><section id="about" class="forma-section"><h2 data-mn="Бидний ертөнц" data-en="Our world"></h2><p data-mn="Forma нь кофены амт, тухтай орчин, өдөр тутмын нандин мөчүүдийг нэг дор нэгтгэсэн кофе брэнд юм." data-en="Coffee, comfort and everyday moments."></p><div class="forma-links"><a href="#about" data-mn="Бидний тухай" data-en="About"></a><a href="#brand" data-mn="Брэнд" data-en="Brand"></a><a href="#career" data-mn="Карьер" data-en="Careers"></a><a href="#responsibility" data-mn="Хариуцлагатай хөгжил" data-en="Responsibility"></a></div></section><section id="timeline" class="forma-section"><h2 data-mn="Бидний хөгжлийн замнал" data-en="Our journey"></h2><p data-mn="Санаа · Брэнд · Туршлага · Ирээдүй" data-en="Idea · Brand · Experience · Future"></p><div class="forma-links"><button onclick="document.getElementById('timeline-detail').textContent=locale==='mn'?['Брэндийн үзэл санаа','Өөрийн өнгө төрх','Хэрэглэгчийн тав тух','Хамтын хөгжил'][0]:['Concept','Identity','Experience','Growth'][0]" data-mn="Санаа" data-en="Idea"></button><button onclick="document.getElementById('timeline-detail').textContent=locale==='mn'?['Брэндийн үзэл санаа','Өөрийн өнгө төрх','Хэрэглэгчийн тав тух','Хамтын хөгжил'][1]:['Concept','Identity','Experience','Growth'][1]" data-mn="Брэнд" data-en="Brand"></button><button onclick="document.getElementById('timeline-detail').textContent=locale==='mn'?['Брэндийн үзэл санаа','Өөрийн өнгө төрх','Хэрэглэгчийн тав тух','Хамтын хөгжил'][2]:['Concept','Identity','Experience','Growth'][2]" data-mn="Туршлага" data-en="Experience"></button><button onclick="document.getElementById('timeline-detail').textContent=locale==='mn'?['Брэндийн үзэл санаа','Өөрийн өнгө төрх','Хэрэглэгчийн тав тух','Хамтын хөгжил'][3]:['Concept','Identity','Experience','Growth'][3]" data-mn="Ирээдүй" data-en="Future"></button></div><p id="timeline-detail" data-mn="Хөгжлийн төлөвлөгөө" data-en="Development plan"></p></section><section id="process" class="forma-section"><h2 data-mn="Аяга бүрийн үнэ цэн" data-en="Every cup matters"></h2><p data-mn="Сонгох · Бэлтгэх · Тохируулах · Хүргэх" data-en="Select · Prepare · Customize · Serve"></p></section><section id="brand" class="forma-section"><h2 data-mn="Таны дуртай амт" data-en="Your favorite flavors"></h2><p data-mn="Капучино, латте, мока болон бусад амт." data-en="Discover our coffee menu."></p><div id="forma-featured" class="forma-products"></div><button class="forma-action" onclick="switchPage('menu')" data-mn="Бүгдийг үзэх" data-en="View menu"></button></section><section id="services" class="forma-section"><h2 data-mn="Кофены цогц үйлчилгээ" data-en="Coffee services"></h2><p data-mn="Кофе шопын үйлчилгээ" data-en="Coffee shop experience"></p><details><summary data-mn="Урьдчилсан захиалга" data-en="Preorder"></summary><p data-mn="Үйлчилгээний боломжийг баталгаажуулсны дараа мэдээлэл нэмнэ." data-en="Details will be published when confirmed."></p></details><details><summary data-mn="Арга хэмжээний кофе үйлчилгээ" data-en="Event coffee"></summary><p data-mn="Үйлчилгээний боломжийг баталгаажуулсны дараа мэдээлэл нэмнэ." data-en="Details will be published when confirmed."></p></details><details><summary data-mn="Байгууллагын хамтын ажиллагаа" data-en="Business partnerships"></summary><p data-mn="Үйлчилгээний боломжийг баталгаажуулсны дараа мэдээлэл нэмнэ." data-en="Details will be published when confirmed."></p></details><details><summary data-mn="Бэлгийн багц" data-en="Gift sets"></summary><p data-mn="Үйлчилгээний боломжийг баталгаажуулсны дараа мэдээлэл нэмнэ." data-en="Details will be published when confirmed."></p></details></section><section id="responsibility" class="forma-section"><h2 data-mn="Илүү сайхан ирээдүйн төлөө" data-en="A better future"></h2><p data-mn="Байгаль орчин, нийгэм, засаглал, эдийн засгийн хариуцлагыг эрхэмлэхийг зорьдог." data-en="We aspire to responsible environmental, social and business practices."></p></section><section id="news" class="forma-section"><h2 data-mn="Мэдээ, мэдээлэл" data-en="News and stories"></h2><p data-mn="Өөрт тохирох кофегоо хэрхэн сонгох вэ?" data-en="How to choose your coffee"></p></section><section id="career" class="forma-section"><h2 data-mn="Forma-д нэгдэх" data-en="Join Forma"></h2><p data-mn="Хүн төвтэй · Хамтын хөгжил · Суралцах боломж" data-en="People first · Growth · Learning"></p></section><section id="branches" class="forma-section"><h2 data-mn="Салбар" data-en="Locations"></h2><p data-mn="Салбарын баталгаатай мэдээлэл удахгүй нэмэгдэнэ." data-en="Verified locations will be added when available."></p></section><section id="partnership" class="forma-section"><h2 data-mn="Хамтын ажиллагаа" data-en="Partnerships"></h2><p data-mn="Хамтдаа хөгжих боломж." data-en="Opportunities to grow together."></p></section><section class="forma-section"><h2 data-mn="Таны кофе. Таны сонголт." data-en="Your coffee. Your choice."></h2><p data-mn="Хэмжээ, температур, сүү болон эспрессо шотоо сонгоорой." data-en="Choose size, temperature, milk and espresso shots."></p><button class="forma-action" onclick="openCustomizerModal(activeDrinkId)" data-mn="Кофегоо бүтээх" data-en="Create your coffee"></button></section></main><!-- Menu Body -->
     <main id="page-menu" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
       <!-- Filter Pills + Search Row -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -753,7 +755,8 @@
     }
 
     function switchPage(page) {
-      activePage = ['menu', 'cart', 'orders'].includes(page) ? page : 'menu';
+      activePage = ['home','menu', 'cart', 'orders'].includes(page) ? page : 'home';
+      document.getElementById('page-home').classList.toggle('hidden', activePage !== 'home');
       document.getElementById('page-menu').classList.toggle('hidden', activePage !== 'menu');
       document.getElementById('page-cart').classList.toggle('hidden', activePage !== 'cart');
       document.getElementById('page-orders').classList.toggle('hidden', activePage !== 'orders');
@@ -768,6 +771,7 @@
       });
 
       if (activePage === 'cart') renderCartPage();
+      if(location.hash !== '#'+activePage && !document.getElementById(location.hash.slice(1))?.closest('#page-home')) history.replaceState(null,'','#'+activePage);
       if (activePage === 'orders') renderOrdersPage();
     }
 
@@ -795,7 +799,7 @@
         <circle cx="400" cy="300" r="135" fill="none" stroke="${accent}" stroke-width="6" stroke-dasharray="14 10"/>
         <ellipse cx="400" cy="300" rx="76" ry="52" fill="${accent}"/>
         <path d="M362 300 Q400 265 438 300 Q400 335 362 300 Z" fill="${bg}"/>
-        <text x="400" y="545" text-anchor="middle" fill="#231812" font-family="Georgia, serif" font-size="24" letter-spacing="6">${label}</text>
+        <text x="400" y="545" text-anchor="middle" fill="#231812" font-family="M PLUS Rounded 1c, sans-serif" font-size="24" letter-spacing="6">${label}</text>
       </svg>`;
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
@@ -804,6 +808,8 @@
     function setLocale(next) {
       locale = next === 'en' ? 'en' : 'mn';
       document.documentElement.lang = locale;
+      localStorage.setItem('forma-locale',locale);
+      renderFormaContent();
 
       document.querySelectorAll('[data-lang-pill]').forEach((btn) => {
         const isCurrent = btn.getAttribute('data-lang-pill') === locale;
@@ -815,11 +821,11 @@
 
       document.getElementById('nav-tab-menu').textContent = locale === 'mn' ? 'Цэс' : 'Menu';
       document.getElementById('nav-cart-label').textContent = locale === 'mn' ? 'Сагс' : 'Cart';
-      document.getElementById('nav-orders-label').textContent = locale === 'mn' ? 'Захиалга' : 'Orders';
+      document.getElementById('nav-orders-label').textContent = locale === 'mn' ? 'Туршилтын захиалга' : 'Demo orders';
       document.getElementById('cart-page-title').textContent = locale === 'mn' ? 'Сагс' : 'Cart';
       document.getElementById('cart-add-more-label').textContent = locale === 'mn' ? 'Цэс' : 'Menu';
       document.getElementById('cart-total-label').textContent = locale === 'mn' ? 'Нийт' : 'Total';
-      document.getElementById('place-order-btn').textContent = locale === 'mn' ? 'Захиалах' : 'Order';
+      document.getElementById('place-order-btn').textContent = locale === 'mn' ? 'Туршилтын захиалга' : 'Demo order';
       document.getElementById('orders-page-title').textContent = locale === 'mn' ? 'Захиалга' : 'Orders';
       document.getElementById('orders-menu-btn-label').textContent = locale === 'mn' ? 'Цэс' : 'Menu';
       document.getElementById('modal-add-cart-btn').textContent = locale === 'mn' ? '+ Сагс' : '+ Cart';
@@ -863,6 +869,7 @@
 
     // Opening controls
     function enterMenu() {
+      sessionStorage.setItem('forma-intro','1');
       const overlay = document.getElementById('opening-page');
       overlay.style.opacity = '0';
       setTimeout(() => {
@@ -1238,7 +1245,7 @@
       container.innerHTML = ordersList
         .map((order) => {
           const stageIdx = ORDER_STAGES.indexOf(order.status);
-          const canAdvance = stageIdx >= 0 && stageIdx < ORDER_STAGES.length - 1;
+          const canAdvance = false;
           const nextStage = canAdvance ? ORDER_STAGES[stageIdx + 1] : null;
 
           const linesHtml = order.items
@@ -1421,9 +1428,11 @@
       loadPersistedState();
       populateOpeningBeans();
       bindOpeningParallax();
-      bindScrollFontAxis();
-      setLocale('mn');
-      switchPage('menu');
+      
+      setLocale(localStorage.getItem('forma-locale') || 'mn');
+      applyFormaTheme(localStorage.getItem('forma-theme') || 'cream');
+      formaRoute();
+      if(sessionStorage.getItem('forma-intro')) document.getElementById('opening-page').classList.add('hidden');
     });
 
     document.addEventListener('keydown', (e) => {
@@ -1432,5 +1441,11 @@
       }
     });
   </script>
-</body>
+<script>
+function renderFormaContent(){document.querySelectorAll('[data-mn][data-en]').forEach(el=>el.textContent=el.dataset[locale]);const target=document.getElementById('forma-featured');if(target){target.replaceChildren();MENU_ITEMS.slice(0,5).forEach(item=>{const btn=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span');img.src=item.photoUrl;img.alt=locale==='mn'?item.nameMn:item.nameEn;img.loading='lazy';img.onerror=()=>{img.onerror=null;img.src=buildFallbackSvgDataUri(item)};label.textContent=img.alt+' — '+formatPrice(item.price);btn.append(img,label);btn.onclick=()=>openCustomizerModal(item.id);target.append(btn)})}}
+function applyFormaTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('forma-theme',theme)}
+function cycleFormaTheme(){const a=['cream','latte','roast'];applyFormaTheme(a[(a.indexOf(document.documentElement.dataset.theme)+1)%a.length])}
+function formaRoute(){const p=location.hash.slice(1);if(['menu','cart','orders'].includes(p)){switchPage(p);return}switchPage('home');if(p&&p!=='home')requestAnimationFrame(()=>document.getElementById(p)?.scrollIntoView())}
+window.addEventListener('hashchange',formaRoute);
+</script></body>
 </html>
